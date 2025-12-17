@@ -740,9 +740,13 @@ export default function PaymentSplitterPage() {
   };
 
   const generateQRCode = async () => {
-    // Use the specific ngrok URL (or deployment URL) and point directly to the payment-splitter page
-    // This ensures the group query param is preserved and not lost by a redirect on the root route.
-    const baseUrl = "https://emmitt-unchlorinated-darius.ngrok-free.dev";
+    // Use the current site origin (or an optional explicit base URL) so QR works for both
+    // local development (localhost / ngrok) and production (Netlify domain).
+    const baseUrl =
+      (typeof window !== "undefined" ? window.location.origin : "") ||
+      process.env.NEXT_PUBLIC_BASE_URL ||
+      "";
+
     const url = `${baseUrl}/payment-splitter?group=${groupCode}`;
     console.log("Generating QR code with URL:", url);
     console.log("Current group code:", groupCode);
