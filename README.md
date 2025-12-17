@@ -27,7 +27,7 @@ A modern, real-time expense splitting app built with Next.js and Supabase. Split
 
 1. **Clone the repository**
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/anshtrivediaiml/SplitEasy.git
    cd orchids-payment-splitter-app
    ```
 
